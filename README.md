@@ -60,11 +60,14 @@ sudo apt install qemu; make qemu-nox-gdb，用Ctrl+A X退出
 （4）其他gdb工具也可以，例如ddd，cgdb和gdbtui​​​
 ```
 
-## PDF
+## PDFs
 * (Book) https://pdos.csail.mit.edu/6.828/2016/xv6/book-rev9.pdf  
 * (Code) https://pdos.csail.mit.edu/6.828/2016/xv6/xv6-rev9.pdf  
 * (Book, 下面的中文翻译对应的英文版) http://pdos.csail.mit.edu/6.828/2012/xv6/book-rev7.pdf  
 * (Code) http://pdos.csail.mit.edu/6.828/2012/xv6/xv6-rev7.pdf
+* (Book, 下面的中文翻译的markdown版, 我手工拼一起然后打印出来) https://github.com/jamesrxian/xv6-chinese/tree/master/content
+* https://jamesrxian.github.io/xv6-chinese/content/chapter0.html
+* https://jamesrxian.github.io/xv6-chinese/SUMMARY
 
 ## References, books
 * https://github.com/jamesrxian/xv6-chinese/tree/rev9
