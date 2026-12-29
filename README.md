@@ -61,10 +61,10 @@ sudo apt install qemu; make qemu-nox-gdb，用Ctrl+A X退出
 ```
 
 ## PDF
-* (Code) https://pdos.csail.mit.edu/6.828/2016/xv6/book-rev9.pdf  
-* (Book) https://pdos.csail.mit.edu/6.828/2016/xv6/xv6-rev9.pdf  
-* (Code) http://pdos.csail.mit.edu/6.828/2012/xv6/book-rev7.pdf  
-* (Book) http://pdos.csail.mit.edu/6.828/2012/xv6/xv6-rev7.pdf
+* (Book) https://pdos.csail.mit.edu/6.828/2016/xv6/book-rev9.pdf  
+* (Code) https://pdos.csail.mit.edu/6.828/2016/xv6/xv6-rev9.pdf  
+* (Book) http://pdos.csail.mit.edu/6.828/2012/xv6/book-rev7.pdf  
+* (Code) http://pdos.csail.mit.edu/6.828/2012/xv6/xv6-rev7.pdf
 
 ## References, books
 * https://github.com/jamesrxian/xv6-chinese/tree/rev9
