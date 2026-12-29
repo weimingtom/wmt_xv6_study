@@ -934,13 +934,13 @@ L8701, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/sh.c#L145
 L7906, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/sh.c#L58   
 L8606, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/sh.c#L58  
 由 `runcmd` 执行实际的命令。对于 `echo hello`, `runcmd` 将调用 `exec` 。  
-L????, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/sh.c#L78   
+L7926, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/sh.c#L78   
 L8626, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/sh.c#L78   
 如果 `exec` 成功被调用，子进程就会转而去执行 `echo` 程序里的指令。在某个时刻 `echo` 会调用 `exit`，这会使得其父进程从 `wait` 返回。
 ```
 注：这里的rev9版改为【从main函数中的 `wait` 返回】, L8701指main函数      
 ```
-L????, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/sh.c#L145  
+L8001, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/sh.c#L145  
 L8701, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/sh.c#L145  
 你可能会疑惑为什么 `fork` 和 `exec` 没有被合并成一个调用，我们之后将会发现，将创建进程——加载程序分为两个过程是一个非常机智的设计。
 ```
@@ -1199,7 +1199,7 @@ xv6 为每个进程维护了不同的页表，这样就能够合理地定义进�
 和上面提到的*用户内存*一样，内核的指令和数据也会被进程映射到每个进程的地址空间中。当进程使用系统调用时，系统调用实际上会在进程地址空间中的内核区域执行。这种设计使得内核的系统调用代码可以直接指向用户内存。为了给用户留下足够的内存空间，xv6 将内核映射到了地址空间的高地址处，即从 0x80100000 开始。
 
 xv6 使用结构体 `struct proc` 来维护一个进程的状态，   
-L????, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/proc.h#L55  
+L2103, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/proc.h#L55  
 L2353, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/proc.h#L52  
 其中最为重要的状态是进程的页表，内核栈，当前运行状态。我们接下来会用 `p->xxx` 来指代 `proc` 结构中的元素。
 
@@ -1226,7 +1226,7 @@ boot loader 把 xv6 内核装载到物理地址 0x100000 处。之所以没有�
 
 为了让内核的剩余部分能够运行，`entry` 的代码设置了页表，将 0x80000000（称为 `KERNBASE`（0207））开始的虚拟地址映射到物理地址 0x0 处。  
 L0207, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/memlayout.h#L8   
-L????, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/memlayout.h#L8   
+L0207, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/memlayout.h#L8   
 注意，页表经常会这样把两段不同的虚拟内存映射到相同的一段物理内存，我们将会看到更多类似的例子。
 
 `entry` 中的页表的定义在 `main.c`（1311）中。  
@@ -1357,10 +1357,10 @@ L0602, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/x86.h#L150
 L0602, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/x86.h#L150  
 就像 `swtch` 对内核上下文的操作一样： `popal` 恢复通用寄存器，`popl` 恢复 `%gs，%fs，%es，%ds`。`addl` 跳过 `trapno` 和 `errcode` 两个数据，最后 `iret` 弹出 `%cs，%eip，%flags，%esp，%ss`。trap frame 的内容已经转移到 CPU 状态中，所以处理器会从 trap frame 中 `%eip` 的值继续执行。对于 `initproc` 来说，这个值就是虚拟地址0，即 `initcode.S` 的第一个指令。
 
-这时 `%eip` 和 `%esp` 的值为0和4096，这是进程地址空间中的虚拟地址。处理器的分页硬件会把它们翻译为物理地址。`allocuvm` 为进程建立了页表，所以现在虚拟地址0会指向为该进程分配的物理地址处。`allocuvm` 还会设置标志位 `PTE_U` 来让分页硬件允许用户代码访问内存。`userinit` 设置了 `%cs` 的低位，   
-L????, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/proc.c#L91  
+这时 `%eip` 和 `%esp` 的值为0和4096，这是进程地址空间中的虚拟地址。处理器的分页硬件会把它们翻译为物理地址。`allocuvm` 为进程建立了页表，所以现在虚拟地址0会指向为该进程分配的物理地址处。`allocuvm` 还会设置标志位 `PTE_U` 来让分页硬件允许用户代码访问内存。`userinit`      
+L2264, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/proc.c#L91  
 L2516, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/proc.c#L91   
-使得进程的用户代码运行在 CPL = 3 的情况下，这意味着用户代码只能使用带有 `PTE_U` 设置的页，而且无法修改像 `%cr3` 这样的敏感的硬件寄存器。这样，处理器就受限只能使用自己的内存了。
+设置了 `%cs` 的低位， 使得进程的用户代码运行在 CPL = 3 的情况下，这意味着用户代码只能使用带有 `PTE_U` 设置的页，而且无法修改像 `%cr3` 这样的敏感的硬件寄存器。这样，处理器就受限只能使用自己的内存了。
 
 #### 第一个系统调用：exec
 
