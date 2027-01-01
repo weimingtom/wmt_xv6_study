@@ -1321,7 +1321,7 @@ L2788, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/proc.c#L323
 L2708, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/swtch.S#L9    
 L2958, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/swtch.S#L9    
 `allocproc` 又将 `p->context` 放在栈上，并在其上方放一个指向 `trapret` 的指针；这样运行完的 `forkret` 就会返回到 `trapret` 中了。 `trapret` 接着从栈顶恢复用户寄存器然后跳转到用户进程执行。   
-L????, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/trapasm.S#L28  
+L3027, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/trapasm.S#L28  
 L3277, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/trapasm.S#L28  
 这样的设置对于普通的 `fork` 和建立第一个进程都是适用的，虽然后一种情况进程会从用户空间的地址0处开始执行而非真正的从 `fork` 返回。
 
@@ -1403,13 +1403,13 @@ L8409, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/initcode.S#L10
 L7721-7723, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/initcode.S#L22-L24    
 L8422-8424, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/initcode.S#L23-L25    
 如果 `exec` 失败并且返回了，`initcode` 会循环调用一个不会返回的系统调用 `exit` 。  
-L????-????, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/initcode.S#L16-L20   
+L7715-7719, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/initcode.S#L16-L20   
 L8416-8420, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/initcode.S#L17-L21   
 
 系统调用 `exec` 的参数是 `$init、$argv`。最后的`0`让这个手动构建的系统调用看起来就像普通的系统调用一样，我们会在第3章详细讨论这个问题。和之前的代码一样，xv6 努力避免为第一个进程的运行单独写一段代码，而是尽量使用通用于普通操作的代码。
 
 第2章讲了 `exec` 的具体实现，概括地讲，它会从文件中获取的 `/init` 的二进制代码代替 `initcode` 的代码。现在 `initcode` 已经执行完了，  
-L????, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/initcode.S   
+L7700, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/initcode.S   
 L8400, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/initcode.S  
 进程将要运行 `/init`。 `init`（7810）会在需要的情况下创建一个新的控制台设备文件，  
 L7810, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/init.c#L11    
@@ -1771,7 +1771,7 @@ L3254, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/trapasm.S#L5
 L3005-3010, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/trapasm.S#L6-L11  
 L3255-3260, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/trapasm.S#L6-L11  
 这么做使得内核栈上压入一个 `trapframe`（中断帧） 结构体，  
-L????, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/x86.h#L150  
+L0602, https://github.com/mit-pdos/xv6-public/blob/xv6-rev7/x86.h#L150  
 L0602, https://github.com/mit-pdos/xv6-public/blob/xv6-rev9/x86.h#L150  
 这个结构体包含了中断发生时处理器的寄存器状态（参见图3-2）。处理器负责压入 %ss，%esp，%eflags，%cs 和 %eip。处理器或者中断入口会压入一个错误码，而`alltraps`负责压入剩余的。中断帧包含了所有处理器从当前进程的内核态恢复到用户态需要的信息，所以处理器可以恰如中断开始时那样继续执行。回顾一下第一章，`userinit`通过手动建立中断帧来达到这个目标（参见图1-3）。
 
